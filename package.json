@@ -1,0 +1,39 @@
+{
+  "name": "gong-mcp-robust",
+  "version": "1.0.0",
+  "description": "Robust Gong MCP server with comprehensive API coverage for Claude Code",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "gong-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist",
+    "rebuild": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "gong",
+    "mcp",
+    "claude",
+    "sales",
+    "transcripts",
+    "api"
+  ],
+  "author": "Shireesh",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "axios": "^1.7.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.30",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

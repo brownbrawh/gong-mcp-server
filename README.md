@@ -25,8 +25,8 @@ Claude handles all the API calls behind the scenes - you just ask questions in p
 ### What You'll Need
 
 1. **Claude Code** - Anthropic's CLI tool ([Get it here](https://claude.ai/code))
-2. **Node.js 18+** - JavaScript runtime ([Download](https://nodejs.org/))
-3. **Gong API credentials** - Access Key and Secret from your Gong admin
+2. **Gong API credentials** - Access Key and Secret from your Gong admin
+3. **Either:** Docker (recommended) **or** Node.js 18+
 
 ### Step 1: Get Your Gong API Credentials
 
@@ -35,9 +35,27 @@ Claude handles all the API calls behind the scenes - you just ask questions in p
 3. Click **Get API Key**
 4. Save your **Access Key** and **Access Key Secret** somewhere safe
 
-### Step 2: Download and Build
+### Step 2: Choose Your Installation Method
 
-Open your terminal and run:
+#### Option A: Docker (Recommended)
+
+No need to install Node.js - just run one command:
+
+```bash
+claude mcp add gong -s user \
+  -e GONG_ACCESS_KEY=your_access_key_here \
+  -e GONG_ACCESS_SECRET=your_access_secret_here \
+  -- docker run -i --rm \
+     -e GONG_ACCESS_KEY \
+     -e GONG_ACCESS_SECRET \
+     ghcr.io/brownbrawh/gong-mcp-server:main
+```
+
+That's it! Skip to Step 3.
+
+#### Option B: From Source (Node.js)
+
+If you prefer to build from source:
 
 ```bash
 # Download the code
@@ -51,21 +69,18 @@ npm install
 npm run build
 ```
 
-### Step 3: Connect to Claude Code
-
-Run this command (replace the placeholders with your actual credentials):
+Then connect to Claude Code:
 
 ```bash
 claude mcp add gong -s user \
   -e GONG_ACCESS_KEY=your_access_key_here \
   -e GONG_ACCESS_SECRET=your_access_secret_here \
-  -e GONG_API_BASE_URL=https://your-instance.api.gong.io \
   -- node /path/to/gong-mcp-server/dist/index.js
 ```
 
 > **Note:** Replace `/path/to/gong-mcp-server` with the actual path where you downloaded the code.
 
-### Step 4: Verify It's Working
+### Step 3: Verify It's Working
 
 ```bash
 claude mcp list
@@ -131,6 +146,7 @@ Claude: Here's the AI summary:
 
 ## Features
 
+- **Docker Support** - One-command setup, no Node.js required
 - **Smart Pagination** - Handles large datasets without overwhelming Claude's context
 - **Duration Filtering** - Focus on meaningful calls (e.g., only 20+ minute calls)
 - **Keyword Search** - Find specific topics across all your transcripts
@@ -199,6 +215,10 @@ Built by [Shireesh](https://github.com/brownbrawh) for the Claude Code community
 ---
 
 ## Changelog
+
+### v1.3.0 (February 2026)
+- Added Docker support for easier installation
+- Added GitHub Actions for automatic image builds
 
 ### v1.2.0 (January 2026)
 - Fixed tracker names (now shows actual names instead of "Unknown")
